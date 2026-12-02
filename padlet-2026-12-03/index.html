@@ -159,63 +159,65 @@ const keyList=(rows)=>'<ul class="keys">'+rows.map(r=>r.grp?`<li class="grp">${r
 
 const DATA=[
  {id:'intro',title:'강사 및 연수 안내',posts:[
-  {t:'강사 소개',imgs:[['assets/img/instructor.png','강사 산본고등학교 전용수 이력'],['assets/img/instructor-ai.png','강사 AI 생성 이미지']]},
-  {t:'오늘 연수 프로그램은...',body:'<p>교원 AI 디지털 교육 역량체계 중 오늘 다루는 영역: A1, B2, C2, D1, D2, E2</p>',imgs:[['assets/img/program.png','오늘 연수가 다루는 역량'],['assets/img/competency.png','교원 AI 디지털 교육 역량체계 표']]},
-  {t:'연수 후 만족도 조사',links:[['https://forms.gle/RS7GKhRGYVdPvVjt9','2026 하반기 AI 교수학습 맞춤형 바이브 코딩 실습 연수(3차시) 만족도 조사']]},
-  {t:'강의안',deck:true,wide:true,file:['files/AI디지털활용연수_강의안.pptx','PPT 원본 내려받기']}
+  {t:'강의안',deck:true,wide:true,file:['files/AI디지털활용연수_강의안.pptx','동두천양주 AI 디지털 활용 연수 강의안 (PPTX 원본)']},
+  {t:'',imgs:[['assets/img/instructor.png','강사 산본고등학교 전용수 이력'],['assets/img/instructor-ai.png','강사 AI 생성 이미지']]},
+  {t:'오늘 연수 프로그램은...',imgs:[['assets/img/competency.png','교원 AI 디지털 교육 역량체계 표'],['assets/img/program.png','오늘 연수가 다루는 역량']]},
+  {t:'연수 후 만족도 조사',links:[['https://forms.gle/RS7GKhRGYVdPvVjt9','2026 하반기「AI 교수학습 맞춤형 바이브 코딩 실습 연수」(3차시) 만족도 조사']]},
+  {t:'연수 앱',links:[['https://claude.ai/artifact/HCyfWVZRSSHhPrL8WZd4JT#deck','Claude Artifact']]}
  ]},
  {id:'basic',title:'기초 컴퓨터 활용',posts:[
-  {t:'우선 컴퓨터 설정부터',body:keyList([
-    {grp:'1) 닫은 크롬 탭 다시 열기'},{k:'Ctrl+Shift+T',d:'시간 역순으로 닫은 탭 다시 열기'},{k:'Ctrl+H',d:'방문 기록 모두 보기'},
-    {grp:'2) 교실 TV 연결 빠르게'},{k:'Win+K',d:'캐스트'},{k:'Win+P',d:'화면 복제 또는 확장'},
-    {grp:'3) 엑셀, 구글 시트'},{k:'F4',d:'이전 행동 반복'},
-    {grp:'4) 윈도 설정 등'},{k:'Win+X',d:'전원, 시스템, 설정 등 컴퓨터 설정 전체'},{k:'Win+X / U / U',d:'가장 빠르게 컴퓨터 종료'}]),
-   imgs:[['assets/img/win-shortcuts.png','윈도우 필수 단축키 10']]},
-  {t:'크롬 브라우저 설정',body:'<p>강사 화면을 보고 잘 따라와 주세요.</p><p class="note">강의안 4번 슬라이드 "크롬 기본 세팅 6가지" 참고</p>',slide:4},
-  {t:'한글 문서 편집 협업 (feat. 한컴독스)',links:[['https://www.hancomdocs.com/open?fileId=d2EUkZh8gUt5d7DMt2s1aLd2zSB5cZvQ','한컴독스 협업 실습 문서']]},
-  {t:'PPT 협업 (feat. OneDrive)',links:[['https://goe0519-my.sharepoint.com/:p:/g/personal/techmaster_hsanbongo_goedu_kr/EX70PhRyC_RJix55kUDelXwBwZAMHcdVJ9lwel_cTd81bw?e=LiFsBc','OneDrive 공유 PPT 협업 실습']]},
-  {t:'단축 주소 활용',links:[['https://joo.is/','Joo.is 한글 단축 주소 만들기']]},
+  {t:'라이브 통역',links:[['https://aistudio.google.com/live','https://aistudio.google.com/live']]},
   {t:'이게 진짜 중국이라고?',tag:'영상',links:[['https://youtu.be/sJWoyYrT6Kw?si=sJfOSrl6517EyFcP','CHINESE TECHNOLOGIES | Wonders of the Future (YouTube)']]},
-  {t:'라이브 통역',links:[['https://aistudio.google.com/live','Google AI Studio Live']]}
+  {t:'크롬 브라우저 설정',body:'<p>- 강사 화면을 보고 잘 따라와주세요.</p><p class="note">강의안 4번 슬라이드 "크롬 기본 세팅 6가지" 참고</p>',slide:4},
+  {t:'우선 컴퓨터 설정부터',body:keyList([
+    {grp:'1) 닫은 크롬 탭 다시 열기'},{k:'Ctrl+Shift+T',d:'시간 역순으로 닫은 크롬 탭 다시 열기'},{k:'Ctrl+H',d:'히스토리 모두 보기'},
+    {grp:'2) 교실 TV 연결 빠르게'},{k:'Win+K',d:'캐스트'},{k:'Win+P',d:'화면 복제 or 확장'},
+    {grp:'3) 엑셀, 구글 시트에서 이전 행동 복사'},{k:'F4',d:'이전 행동 복사'},
+    {grp:'4) 윈도 설정 등'},{k:'Win+X',d:'전원, 시스템, 설정 등 컴퓨터 설정에 관한 모든 것'},{k:'Win+X / U / U',d:'가장 빠르게 컴퓨터 종료하기'}]),
+   imgs:[['assets/img/win-shortcuts.png','윈도우 필수 단축키 10']]},
+  {t:'단축 주소 활용',links:[['https://joo.is/','Joo.is']]},
+  {t:'PPT 협업(feat.One drive)',links:[['https://goe0519-my.sharepoint.com/:p:/g/personal/techmaster_hsanbongo_goedu_kr/EX70PhRyC_RJix55kUDelXwBwZAMHcdVJ9lwel_cTd81bw?e=LiFsBc','OneDrive 공유 PPT 협업 실습']]},
+  {t:'한글 문서 편집 협업(feat.한컴독스)',links:[['https://www.hancomdocs.com/open?fileId=d2EUkZh8gUt5d7DMt2s1aLd2zSB5cZvQ','한컴독스 협업 실습 문서']]}
  ]},
  {id:'install',title:'설치하면 좋을 것',posts:[
-  {t:'goedu.kr 계정과 연동한 원드라이브 사용',body:'<ol><li>교육 디지털 원패스 가입</li><li>교육용 클라우드 지원시스템 가입<br><span class="note">계정 형식: 아이디@h학교명.goedu.kr</span></li><li>원드라이브 설치</li></ol>',links:[['https://edupass.neisplus.kr/nxuiPtl/index.html','교육 디지털 원패스'],['https://www.goedu.kr/','교육용 클라우드 지원시스템 (goedu.kr)'],['https://www.microsoft.com/ko-kr/microsoft-365/onedrive/download','OneDrive 앱 다운로드']]},
-  {t:'GPT in 크롬',body:'<p>크롬에서 GPT를 직접 불러 업무 처리하기 (GPT 무료 계정도 가능)</p>',links:[['https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg?hl=ko','ChatGPT 크롬 확장 프로그램']]},
-  {t:'Claude in 크롬',body:'<p>크롬에서 클로드를 바로 불러서 문제 해결 (클로드 Pro 이상 이용 가능)</p>',links:[['https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn?hl=ko&pli=1','Claude 크롬 확장 프로그램']]},
-  {t:'AI 에이전트 브라우저',body:'<p>Claude in 크롬보다 조금 더 빠름</p>',links:[['https://aside.com/','Aside']]},
-  {t:'PC Manager',body:'<p>컴퓨터 메모리와 하드디스크 등을 깔끔하게 유지 관리할 수 있는 도구</p>',links:[['https://apps.microsoft.com/detail/9pm860492szd?hl=ko-KR&gl=KR','Microsoft PC Manager (Microsoft Store)']]},
-  {t:'화면 확대 ZoomIt',body:keyList([{k:'Ctrl+1',d:'줌(확대), 해제는 Esc'},{k:'Ctrl+2',d:'펜 기능, 해제는 Esc'},{k:'Ctrl+3',d:'타이머, 해제는 Esc'},{k:'Ctrl+4',d:'라이브 줌, 해제도 Ctrl+4'},{k:'Ctrl+5',d:'화면 녹화 시작과 종료 (음성은 녹화 안 됨)'}]),links:[['https://learn.microsoft.com/ko-kr/sysinternals/downloads/zoomit','ZoomIt (Sysinternals)']]},
-  {t:'스니페이스트 (Snipaste)',body:'<p>화면을 캡처한 뒤 그 이미지를 포스트잇처럼 화면 최상단에 띄워 놓고(핀 고정) 보면서 작업할 수 있게 해 주는 가볍고 강력한 무료 화면 캡처 도구</p>',links:[['https://apps.microsoft.com/detail/9p1wxpkb68kx?hl=ko-KR&gl=KR','Snipaste (Microsoft Store)']]},
-  {t:'Everything 빠른 검색',body:'<p>윈도 탐색기 대비 순식간에 파일 검색이 가능한 도구</p>',links:[['https://www.voidtools.com/ko-kr/','Everything (voidtools)']]},
-  {t:'크롬 광고 차단 확장 프로그램',body:'<p>크롬 브라우저에서 팝업이나 배너 광고를 차단해 주는 확장 프로그램</p>',links:[['https://chromewebstore.google.com/detail/cfhdojbkjhnklbpkdaibdccddilifddb?utm_source=item-share-cb','Adblock Plus 크롬 확장 프로그램']]},
-  {t:'광고 없는 유튜브 시청 브라우저',body:'<p>유튜브 프리미엄 가입 없이도 광고 없는 유튜브 시청이 가능한 브라우저</p>',links:[['https://brave.com/ko/download/','Brave 브라우저 다운로드']]}
+  {t:'Everything 빠른 검색',body:'<p>윈도 탐색기 대비 순식간에 파일 검색 가능한 툴</p>',links:[['https://www.voidtools.com/ko-kr/','Everything (voidtools)']]},
+  {t:'광고없는 유튜브 시청 브라우저',body:'<p>유튜브 프리미엄 요금제 가입없이도 광고없는 유튜브 시청이 가능한 브라우저</p>',links:[['https://brave.com/ko/download/','Brave 다운로드 | Brave']]},
+  {t:'크롬 광고 차단 확장 프로그램',body:'<p>크롬 브라우저에서 팝업이나 배너 광고를 차단해 주는 크롬 확장 프로그램</p>',links:[['https://chromewebstore.google.com/detail/cfhdojbkjhnklbpkdaibdccddilifddb?utm_source=item-share-cb','Adblock Plus - free ad blocker - Chrome Web Store']]},
+  {t:'스니페이스트',body:'<p>화면을 캡처한 뒤 그 이미지를 포스트잇처럼 화면 최상단에 띄워놓고(핀 고정) 보면서 작업할 수 있게 해주는 가볍고 강력한 무료 화면 캡처 유틸리티</p>',links:[['https://apps.microsoft.com/detail/9p1wxpkb68kx?hl=ko-KR&gl=KR','Snipaste (Microsoft Store)']]},
+  {t:'화면확대 zoomit',body:'<p>줌잇 사용 단축키</p>'+keyList([{k:'Ctrl+1',d:'줌(확대) (해제시에 esc키)'},{k:'Ctrl+2',d:'펜 기능 (해제시에 esc키)'},{k:'Ctrl+3',d:'타이머 기능 (해제시에 esc키)'},{k:'Ctrl+4',d:'라이브줌 (유의 : 해제시에 Ctrl+4)'},{k:'Ctrl+5',d:'화면 녹화기능 (화면 녹화 종료 Ctrl+5, 음성은 녹화 안됨)'}]),links:[['https://learn.microsoft.com/ko-kr/sysinternals/downloads/zoomit','ZoomIt - Sysinternals']]},
+  {t:'PC Manager',body:'<p>컴퓨터 메모리와 하드디스크 등을 깔끔하게 유지 관리할 수 있는 툴</p>',links:[['https://apps.microsoft.com/detail/9pm860492szd?hl=ko-KR&gl=KR','Microsoft PC Manager (Microsoft Store)']]},
+  {t:'Claude in 크롬',body:'<p>크롬에서 클로드를 바로 불러서 문제해결(클로드 플러스 이상 이용 가능)</p>',links:[['https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn?hl=ko&pli=1','Claude - Chrome 웹 스토어']]},
+  {t:'AI 에이전트 브라우저 (클로드 인 크롬보다 조금 더 빠름)',links:[['https://aside.com/','Aside']]},
+  {t:'GPT in 크롬',body:'<p>크롬에서 GPT를 직접 불러 업무 처리하기(GPT 무료 계정도 가능)</p>',links:[['https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg?hl=ko','ChatGPT - Chrome 웹 스토어']]},
+  {t:'goedu.kr 계정과 연동한 원드라이브 사용',body:'<ol><li>교육 디지털 원패스 가입</li><li>교육용 클라우드 지원시스템 가입<br><span class="note">tech****@hsanbongo.goedu.kr (****@h학교명.goedu.kr)</span></li><li>원드라이브 설치</li></ol>',links:[['https://edupass.neisplus.kr/nxuiPtl/index.html','교육 디지털 원패스'],['https://www.goedu.kr/','교육용 클라우드 지원시스템 (goedu.kr)'],['https://www.microsoft.com/ko-kr/microsoft-365/onedrive/download','OneDrive 앱 다운로드']]}
  ]},
  {id:'practice',title:'실습거리',posts:[
-  {t:'세특 초안 실습 도구',tag:'웹앱',body:'<p>가상 학생 자료로 세특 초안 프롬프트를 연습하는 HTML 도구</p>',links:[['tools/seteuk-draft.html','세특 초안 실습 도구 열기','APP']]},
-  {t:'생기부 작성을 위한 구글 설문 제작',body:'<p>클로드 스킬(make-survey)로 수업 종료 후 학생 소감문을 받기 위한 구글 설문지 제작용</p>',links:[['files/make-survey_스킬.txt','make-survey 스킬 원문 (txt)','TXT']]},
-  {t:'강사 사용 스킬 모음',body:'<p class="note">github.com/June-Yongsu/my-claude-skills (비공개 저장소)</p>',imgs:[['assets/img/skills-overview.png','강사 사용 클로드 스킬 개요']]},
-  {t:'유용한 스킬 모음 예시',links:[['https://github.com/1000ssam/skills-for-teachers','skills-for-teachers: 선생님을 위한 스킬 모음 (GitHub)'],['https://www.notion.com/@1000','천쌤 노션']]},
-  {t:'클로드 인 크롬 테스트',links:[['https://claude-in-chrome-test.netlify.app/','시연용 평가 문항 (3문항)']]}
+  {t:'클로드 인 크롬 테스트',links:[['https://claude-in-chrome-test.netlify.app/','시연용 평가 문항 (3문항)']]},
+  {t:'세특 초안 실습 도구',tag:'웹앱',links:[['tools/seteuk-draft.html','세특 초안 실습 도구 열기','APP']]},
+  {t:'생기부 작성을 위한 구글 설문 제작',body:'<p>클로드 스킬로 작성</p><p>수업 종료 후 학생 소감문을 받기 위한 구글 설문지 제작용</p>',links:[['files/make-survey_스킬.txt','make-survey (TXT)','TXT']]},
+  {t:'강사 사용 스킬 모음',body:'<p class="note">https://github.com/June-Yongsu/my-claude-skills (비공개)</p>',imgs:[['assets/img/skills-overview.png','강사 사용 클로드 스킬 개요']]},
+  {t:'유용한 스킬 모음 예시',links:[['https://github.com/1000ssam/skills-for-teachers','GitHub - 1000ssam/skills-for-teachers: 선생님을 위한 skill 모음'],['https://www.notion.com/@1000','https://www.notion.com/@1000']]}
  ]},
  {id:'examples',title:'웹앱 예시',posts:[
-  {t:'(학생용) 학교력 향상 바이브 코딩 웹앱 연구소',links:[['https://sanbon-webapp.netlify.app/','sanbon-webapp.netlify.app']]},
+  {t:'(학생용) 학교력 향상 바이브코딩 웹앱 연구소',links:[['https://sanbon-webapp.netlify.app/','학교력 향상 바이브 코딩 웹앱 연구소']]},
   {t:'(수업용) 로봇 소프트웨어 개발 공개수업용 웹앱',links:[['https://2026-open-class.netlify.app/','2026-open-class.netlify.app']]},
   {t:'보급형 하이러닝 통합학습창 LMS #1',body:'<p class="note">copyright 동두천 신흥고 교사 박성우</p>',links:[['https://yeonsu-lms.pages.dev/','연수 LMS']]},
-  {t:'보급형 하이러닝 통합학습창 LMS #2',body:'<p class="note">copyright ssamflow 용인새빛초 교사 이창민</p>',links:[['https://matchum.ssamflow.com/','맞춤: 교안은 함께, 필기는 각자']]}
+  {t:'보급형 하이러닝 통합학습창 LMS #2',body:'<p class="note">copyright ssamflow<br>용인새빛초 교사 이창민</p>',links:[['https://matchum.ssamflow.com/','맞춤: 교안은 함께, 필기는 각자']]}
  ]},
  {id:'vibe',title:'바이브 코딩 웹앱 실습',posts:[
-  {t:'바이브 코딩 기초 실습',links:[['https://canva.link/vibe--coding','바이브 코딩 기초 실습 자료 (Canva)']]},
-  {t:'프롬프트 퀄리티를 높이는 전략',wide:true,body:'<p><strong>여유를 갖춘 여정 설계 [Chain-of-Thought] 기반 활용</strong></p><ol start="0"><li>내가 어떤 배경에서 이 일을 추진하는지, 어떤 맥락이 있는지를 설명. AI에게 생각할 시간과 컨텍스트를 충분히 제공</li><li>AI가 참고해야 할 배경 데이터(도메인 지식)와 출력 포맷(템플릿)을 명확히</li><li>메타 프롬프트를 만들어 요청하는 것도 Good</li><li>AI가 스스로 판단하기에 부족한 정보나 모호한 점이 있다면 내게 꼭 질문(Clarification)하도록</li><li>파이프라인 형태로 순차 실행할 수 있도록 워크플로 설계 지시 (단, 각 단계 사이에 자가 검증(Self-Correction) 프로세스 넣기)</li><li>AI가 마음대로 흘러가지 않도록 내게 보고하고 결재받도록(Human-in-the-Loop) 하되, 매번 단순 보고와 결재는 피로도(AI Fatigue)가 높아짐. 중요 분기점(Milestone)에서만 승인하는 게이트키핑(Gatekeeping) 방식으로</li><li>복잡하거나 처리 양이 많다면 오케스트레이터로 서브 에이전트 활용 지시. 오류를 줄이려면 서브 에이전트 중 하나를 교차 검증 및 레드팀(Red Team) 역할로 지정</li></ol>'},
-  {t:'웹앱 배포 사이트 소개',links:[['https://www.netlify.com/','웹앱 배포 사이트 #1 Netlify'],['https://vercel.com/','웹앱 배포 사이트 #2 Vercel']]},
-  {t:'AI딸깍 받아쓰기 웹앱 결과물',tag:'웹앱',body:'<p>연수 마지막에 클로드에게 요청한 웹앱 결과물입니다. 이 HTML 파일을 내 컴퓨터에서 더블클릭해서 열면 내 컴퓨터에서만 실행되고, 배포하면 인터넷 주소가 만들어져서 어디서든 실행할 수 있습니다.</p>',links:[['tools/dictation.html','받아쓰기 교실 열기','APP']]}
+  {t:'바이브 코딩 기초 실습',links:[['https://canva.link/vibe--coding','바이브 코딩 기초 실습 (Canva)']]},
+  {t:'웹앱 배포 사이트 소개',body:'<p>웹앱 배포 사이트 #1 ( netlify.com )<br>웹앱 배포 사이트 #2 ( vercel.com )</p>',links:[['https://www.netlify.com/','Netlify'],['https://vercel.com/','Vercel']]},
+  {t:'프롬프트 퀄리티를 높이는 전략',wide:true,body:'<p><strong>&lt; 여유를 갖춘 여정 설계 [Chain-of-Thought] 기반 활용 &gt;</strong></p><ol start="0"><li>내가 어떤 배경에서 이 일을 추진하는지, 어떤 맥락이 있는지를 설명, AI에게 생각할 시간과 컨텍스트를 충분히 제공</li><li>AI가 참고해야 할 배경 데이터(도메인 지식)와 출력 포맷(템플릿)을 명확히</li><li>메타 프롬프트(Prompt Optimization)를 만들어 요청하는 것도 Good</li><li>AI가 스스로 판단하기에 부족한 정보나 모호한 점이 있다면 내게 꼭 질문(Clarification)하도록</li><li>파이프 라인 형태로 순차적으로 실행할 수 있도록 워크 플로우 설계 지시(단, 각 단계 사이에 자가 검증(Self-Correction) 프로세스를 넣기) - AI가 마음대로 흘러가지 않도록 내게 보고하고 결재 받도록 (Human-in-the-Loop) 하되, 매번 단순 보고/결재는 피로도(AI Fatigue)가 높아져. 중요 분기점(Milestone)에서만 승인하는 게이트키핑(Gatekeeping) 방식으로</li><li>복잡하거나 처리 양이 많다면 오케스트레이터(오케스트레이션)로 서브 에이전트 활용 지시, 여기서도 오류를 줄이려면 서브 에이전트 중 하나를 교차 검증 및 레드팀(Red Team) 역할로 지정</li></ol>'},
+  {t:'AI딸깍_받아쓰기 웹앱 결과물',tag:'웹앱',body:'<p>연수 마지막에 클로드에게 요청한 웹앱 결과물입니다.</p><p>이 html 파일을 내컴퓨터에서 더블클릭해서 여시면 내 컴퓨터에서만 실행이 되고, 배포하시면 인터넷 주소가 만들어져서 어디서든 실행하실 수 있습니다.</p>',links:[['tools/dictation.html','받아쓰기 교실 열기','APP']]}
  ]},
  {id:'great',title:'굉장한 곳',posts:[
-  {t:'초등 웹앱 공유 플랫폼',links:[['https://tpicks.kr/','티픽스 TPICKS: 교사를 위한 교실 웹도구와 AI 트렌드']]},
-  {t:'중등 웹앱 공유 플랫폼',links:[['https://dorms.school/','DoRms']]}
+  {t:'중등 웹앱 공유 플랫폼',links:[['https://dorms.school/','DoRms']]},
+  {t:'초등 웹앱 공유 플랫폼',links:[['https://tpicks.kr/','티픽스 TPICKS | 교사를 위한 교실 웹도구와 AI 트렌드']]},
+  {t:'SSAMFLOW',body:'<p>용인새빛초 교사 이창민</p><p>웹앱 갤러리</p>',links:[['https://ssamflow.com/','SSAMFLOW: AI로 교원 업무 경감']]}
  ]},
  {id:'caution',title:'주의 및 염두에 둘 점',posts:[
-  {t:'보안 및 개인정보 보호, 이것만은 꼭!',wide:true,imgs:[['assets/img/security.jpg','AI 활용과 웹앱 개발, 보안과 개인정보 보호 6원칙']],body:'<ul><li>학생 개인정보 입력 금지: 실명, 학번, 연락처 대신 [학생], A01 등 가명</li><li>비공개 공문은 AI 밖으로</li><li>API 키, 비밀번호 노출 금지: Apps Script 스크립트 속성에 보관</li><li>공유 범위 최소화: 가능하면 학교 계정(도메인)으로 제한</li><li>꼭 필요한 정보만 수집, 사용 끝난 데이터는 즉시 파기</li><li>학생 사용 전 승인 절차: 에듀집 등재 확인, 학교운영위원회 심의</li></ul>'},
-  {t:'학습지원 소프트웨어 에듀집 등재하기',links:[['https://edzip.kr/main-notice','에듀집 공지']]}
+  {t:'보안 및 개인정보 보호, 이것만은 꼭!',wide:true,imgs:[['assets/img/security.jpg','AI 활용과 웹앱 개발, 보안과 개인정보 보호가 먼저입니다 (6원칙 인포그래픽)']]},
+  {t:'학습지원 소프트웨어 에듀집 등재하기',links:[['https://edzip.kr/main-notice','에듀집']]}
  ]}
 ];
 
@@ -240,7 +242,7 @@ function deckHTML(file){
 function cardHTML(p){
   let h=`<article class="card${p.wide?' wide':''}" data-text="${esc((p.t+' '+(p.body||'').replace(/<[^>]+>/g,' ')+' '+(p.links||[]).map(l=>l[1]).join(' ')+' '+(p.imgs||[]).map(i=>i[1]).join(' ')+(p.deck?' '+SLIDES.join(' '):'')).toLowerCase())}">`;
   if(p.tag) h+=`<span class="tag">${p.tag}</span>`;
-  h+=`<h3>${esc(p.t)}</h3>`;
+  if(p.t) h+=`<h3>${esc(p.t)}</h3>`;
   if(p.body) h+=`<div class="body">${p.body}</div>`;
   if(p.deck) h+=deckHTML(p.file);
   if(p.imgs) h+=`<div class="thumbs">${p.imgs.map(([s,a])=>`<button type="button" data-src="${s}" aria-label="${esc(a)} 크게 보기"><img src="${s}" alt="${esc(a)}" loading="lazy"></button>`).join('')}</div>`;
