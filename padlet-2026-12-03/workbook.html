@@ -148,6 +148,77 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
   .dom{max-width:150px}
   .detail{padding:2px 12px 18px 12px}
 }
+/* ===== Zoom 진행용 ===== */
+.deckview{max-width:min(1100px,calc((100vh - 270px) * 16 / 9))}
+.progress{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.part{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:500}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+/* 발표 모드: 사이드바 숨김, 글자 확대, 압축에 강한 굵은 고딕 */
+body.present{font-size:18px}
+body.present .app{grid-template-columns:minmax(0,1fr)}
+body.present .side{display:none}
+body.present .brand small{display:none}
+body.present .brand strong,body.present .head h1{font-family:var(--f-body);font-weight:700}
+body.present .head h1{font-size:clamp(30px,3.6vw,44px)}
+body.present .head .sub{font-size:15px}
+body.present .rows,body.present .head{max-width:1280px}
+body.present .row{padding:18px 22px;grid-template-columns:46px minmax(0,1fr) auto 24px}
+body.present .row .idx{font-size:15px}
+body.present .row .ttl{font-size:21px;font-weight:700}
+body.present .type{font-size:14px}
+body.present .dom{font-size:14px;max-width:260px}
+body.present .detail{padding:6px 22px 26px 90px}
+body.present .detail .body{font-size:19px;line-height:1.7}
+body.present .keys li{font-size:19px}
+body.present kbd{font-size:16px;padding:3px 9px}
+body.present .lk .tt{font-size:17px}
+body.present .lk .dm{font-size:14px}
+body.present .gallery button{width:min(360px,100%)}
+body.present .is-deck .head{display:none}
+body.present .deckview{max-width:min(1600px,calc((100vh - 285px) * 16 / 9));margin:0 auto}
+body.present .main.is-deck{padding-block:14px 100px}
+body.present .strip{display:none}
+body.present .ctrl .now{font-size:20px}
+body.present .main{padding-block:18px 40px}
+/* 큰 포인터: 화면 공유에서 커서가 잘 보이게 */
+body.bigcursor,body.bigcursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='rgba(255,59,48,.28)' stroke='%23FF3B30' stroke-width='4'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%23FF3B30'/%3E%3C/svg%3E") 28 28,auto!important}
+/* 도구 막대 */
+.dock{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:4px;padding:5px;border-radius:12px;background:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 11px;border:0;border-radius:8px;background:transparent;color:var(--panel);cursor:pointer;font-size:12.5px;font-weight:500;white-space:nowrap}
+.dock button:hover{background:rgba(255,255,255,.12)}
+.dock button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.dock kbd{background:transparent;border-color:rgba(255,255,255,.3);color:inherit;font-size:10px;padding:0 4px;opacity:.8}
+body.dock-off .dock{display:none}
+.main{padding-bottom:110px}
+/* 타이머 */
+.timer{position:fixed;z-index:31;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 80px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:14px;width:min(300px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px}
+.timer .lbl{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.timer .lbl button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+.timer .t{font-family:var(--f-mono);font-size:56px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.done .t{color:#E5484D;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.timer .pre,.timer .act{display:grid;gap:6px}
+.timer .pre{grid-template-columns:repeat(4,1fr)}
+.timer .act{grid-template-columns:2fr 1fr}
+.timer button.b{padding:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:13.5px}
+.timer button.b.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mini-timer{position:fixed;z-index:29;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));font-family:var(--f-mono);font-size:20px;background:var(--ink);color:var(--panel);padding:4px 12px;border-radius:8px;font-variant-numeric:tabular-nums;cursor:pointer;border:0}
+/* 휴식 화면 */
+.pause{position:fixed;inset:0;z-index:60;background:#0E1513;color:#E4EDE9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.pause h2{font-family:var(--f-body);font-weight:700;font-size:clamp(34px,6vw,72px);margin:0}
+.pause .pt{font-family:var(--f-mono);font-size:clamp(48px,10vw,120px);color:#4FC2AC;font-variant-numeric:tabular-nums}
+.pause p{margin:0;color:#93A39D;font-size:18px}
+/* 단축키 도움말, 알림 */
+.help{position:fixed;inset:0;z-index:55;background:rgba(6,14,12,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.help .card{background:var(--panel);border-radius:14px;padding:22px 24px;width:min(560px,100%);max-height:100%;overflow:auto}
+.help h3{margin:0 0 12px;font-size:18px}
+.help dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14.5px;align-items:center}
+.help dt{white-space:nowrap}
+.help dd{margin:0}
+.toast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 18px);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-weight:500;font-size:14px;max-width:calc(100vw - 32px)}
+@media (max-width:820px){.dock .k{display:none}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--side)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -164,6 +235,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#deck" id="vDeck">강의안 40장</a>
     </nav>
     <div class="top-actions">
+      <button class="pill" type="button" id="presentBtn" aria-pressed="false">발표 모드</button>
       <a class="pill primary" href="https://forms.gle/RS7GKhRGYVdPvVjt9" target="_blank" rel="noopener">만족도 조사</a>
       <button class="pill" type="button" id="copyAddr" title="주소 복사"><span class="mono">동두천양주연수.joo.is</span></button>
     </div>
@@ -181,6 +253,50 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <main class="main" id="main"></main>
 </div>
+
+<nav class="dock" id="dock" aria-label="진행 도구">
+  <button type="button" data-act="present" aria-pressed="false">발표 모드<kbd class="k">P</kbd></button>
+  <button type="button" data-act="deck">강의안/목록<kbd class="k">D</kbd></button>
+  <button type="button" data-act="timer" aria-pressed="false">타이머<kbd class="k">T</kbd></button>
+  <button type="button" data-act="pause">휴식 화면<kbd class="k">B</kbd></button>
+  <button type="button" data-act="cursor" aria-pressed="false">큰 포인터<kbd class="k">C</kbd></button>
+  <button type="button" data-act="link">현재 링크 복사<kbd class="k">L</kbd></button>
+  <button type="button" data-act="help">단축키<kbd class="k">?</kbd></button>
+</nav>
+
+<section class="timer" id="timer" hidden aria-label="실습 타이머">
+  <div class="lbl"><span>실습 타이머</span><button type="button" id="tClose" aria-label="타이머 닫기">×</button></div>
+  <div class="t" id="tDisp">05:00</div>
+  <div class="pre"><button class="b" type="button" data-m="1">1분</button><button class="b" type="button" data-m="3">3분</button><button class="b" type="button" data-m="5">5분</button><button class="b" type="button" data-m="10">10분</button></div>
+  <div class="act"><button class="b go" type="button" id="tGo">시작</button><button class="b" type="button" id="tReset">초기화</button></div>
+</section>
+<button class="mini-timer" id="miniT" type="button" hidden aria-label="타이머 열기"></button>
+
+<div class="pause" id="pause" hidden role="dialog" aria-label="휴식 화면">
+  <h2 id="pauseMsg">잠시 쉬었다 갑니다</h2>
+  <div class="pt" id="pauseT" hidden></div>
+  <p>B 또는 Esc를 누르면 돌아갑니다</p>
+</div>
+
+<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-label="단축키">
+  <div class="card">
+    <h3>Zoom 진행 단축키</h3>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>←</kbd></dt><dd>강의안: 다음/이전 슬라이드. 목록: 다음/이전 섹션 (프레젠터 리모컨 PageDown/PageUp도 동작)</dd>
+      <dt><kbd>숫자</kbd> <kbd>Enter</kbd></dt><dd>강의안: 해당 번호 슬라이드로. 목록: 해당 번호 섹션으로</dd>
+      <dt><kbd>D</kbd></dt><dd>강의안과 자료 목록 전환</dd>
+      <dt><kbd>P</kbd></dt><dd>발표 모드 (큰 글씨, 사이드바 숨김)</dd>
+      <dt><kbd>F</kbd></dt><dd>전체 화면</dd>
+      <dt><kbd>T</kbd></dt><dd>실습 타이머 열기, <kbd>Space</kbd> 시작/일시정지 (타이머가 열려 있을 때)</dd>
+      <dt><kbd>B</kbd></dt><dd>휴식 화면 (타이머가 돌고 있으면 함께 표시)</dd>
+      <dt><kbd>C</kbd></dt><dd>큰 빨간 포인터 켜고 끄기</dd>
+      <dt><kbd>L</kbd></dt><dd>지금 보는 화면 링크를 복사해 Zoom 채팅에 붙여넣기</dd>
+      <dt><kbd>H</kbd></dt><dd>아래 도구 막대 숨기기/보이기</dd>
+      <dt><kbd>Esc</kbd></dt><dd>열린 창 닫기</dd>
+    </dl>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <img id="lbImg" alt="">
@@ -315,14 +431,14 @@ function setNav(id){nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-cu
   document.getElementById('vList').setAttribute('aria-current',id==='deck'?'false':'page');
   document.getElementById('vDeck').setAttribute('aria-current',id==='deck'?'page':'false');}
 
-function showSection(id){
+function showSection(id){main.classList.remove('is-deck');
   const si=DATA.findIndex(s=>s.id===id);const s=DATA[si<0?0:si];
   const items=ALL.filter(x=>x.s===s);
   main.innerHTML=`<div class="head"><h1>${esc(s.title)}</h1><span class="sub">섹션 ${pad((si<0?0:si)+1)} / ${pad(DATA.length)} | 게시글 ${s.posts.length}개</span></div><ul class="rows">${items.map(x=>rowHTML(x,false)).join('')}</ul>`;
   setNav(s.id);
   if(items.length===1||s.id==='caution') toggle(main.querySelector('.row'),true);
 }
-function showSearch(v){
+function showSearch(v){main.classList.remove('is-deck');
   const items=ALL.filter(x=>x.text.includes(v));
   main.innerHTML=`<div class="head"><h1>"${esc(v)}" 검색 결과</h1><span class="sub">${items.length}건</span></div>`+
     (items.length?`<ul class="rows">${items.map(x=>rowHTML(x,true,v)).join('')}</ul>`:`<div class="rows empty">찾는 자료가 없습니다. 다른 낱말로 찾아보세요.</div>`);
@@ -330,33 +446,35 @@ function showSearch(v){
 }
 
 /* 강의안 */
-let cur=0,stage=null;
+let cur=0,stage=null,lock=false;
+function resnap(){if(stage&&document.body.contains(stage)){lock=true;stage.scrollLeft=cur*stage.clientWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>lock=false))}}
 function showDeck(n){
   main.innerHTML=`<div class="head"><h1>강의안</h1><span class="sub">AI와 함께하는 교사 업무 자동화 첫걸음 | 40장</span></div>
   <div class="deckview">
     <div class="stage" id="stage" tabindex="0" aria-label="슬라이드, 좌우 화살표로 넘기기">${SLIDES.map((t,i)=>`<figure><img src="assets/slides/s-${pad(i+1)}.jpg" alt="${i+1}번 슬라이드: ${esc(t)}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
     <div class="ctrl"><button class="sq" id="prev" aria-label="이전 슬라이드">‹</button><button class="sq" id="next" aria-label="다음 슬라이드">›</button>
       <div class="now" id="now"></div><button class="sq" id="fs" aria-label="전체 화면">⤢</button></div>
     <div class="strip" id="strip">${SLIDES.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}번 ${esc(t)}"><img src="assets/slides/s-${pad(i+1)}.jpg" alt="" loading="lazy"><span>${pad(i+1)}</span></button>`).join('')}</div>
     ${linkHTML(DATA[0].posts.find(p=>p.deck).file)}
   </div>`;
-  setNav('deck');
+  setNav('deck');main.classList.add('is-deck');
   stage=document.getElementById('stage');
   const now=document.getElementById('now'),strip=document.getElementById('strip');
-  const paint=i=>{cur=i;now.innerHTML=`${esc(SLIDES[i])}<small>${pad(i+1)} / ${SLIDES.length}</small>`;
+  const paint=i=>{cur=i;now.innerHTML=`${esc(SLIDES[i])}<small><span class="part">${partOf(i)}</span> | ${pad(i+1)} / ${SLIDES.length}</small>`;document.getElementById('prog').style.width=((i+1)/SLIDES.length*100)+'%';
     strip.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
-    const b=strip.children[i];strip.scrollTo({left:b.offsetLeft-strip.clientWidth/2+b.clientWidth/2,behavior:'smooth'});};
-  const go=i=>{i=Math.max(0,Math.min(SLIDES.length-1,i));stage.scrollTo({left:i*stage.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});paint(i)};
-  stage.addEventListener('scroll',()=>{const i=Math.round(stage.scrollLeft/stage.clientWidth);if(i!==cur)paint(i)},{passive:true});
+    const b=strip.children[i];strip.scrollTo({left:b.offsetLeft-strip.clientWidth/2+b.clientWidth/2});};
+  const go=i=>{i=Math.max(0,Math.min(SLIDES.length-1,i));lock=true;stage.scrollTo({left:i*stage.clientWidth,behavior:'auto'});paint(i);requestAnimationFrame(()=>requestAnimationFrame(()=>lock=false))};
+  stage.addEventListener('scroll',()=>{if(lock)return;const i=Math.round(stage.scrollLeft/stage.clientWidth);if(i!==cur)paint(i)},{passive:true});
   document.getElementById('prev').onclick=()=>go(cur-1);
   document.getElementById('next').onclick=()=>go(cur+1);
   strip.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
-  document.getElementById('fs').onclick=()=>{const el=document.querySelector('.deckview');(el.requestFullscreen?el.requestFullscreen():Promise.reject()).catch(()=>{})};
-  cur=-1;stage.scrollLeft=(n||0)*stage.clientWidth;paint(n||0);
+  window.deckGo=go;
+  document.getElementById('fs').onclick=()=>toggleFS();
+  cur=n||0;resnap();paint(cur);
 }
-addEventListener('resize',()=>{if(stage&&document.body.contains(stage))stage.scrollLeft=cur*stage.clientWidth});
-document.addEventListener('fullscreenchange',()=>setTimeout(()=>{if(stage)stage.scrollLeft=cur*stage.clientWidth},60));
+addEventListener('resize',resnap);
+document.addEventListener('fullscreenchange',()=>setTimeout(resnap,60));
 
 /* 행 펼치기 */
 function toggle(btn,force){
@@ -387,6 +505,90 @@ document.getElementById('copyAddr').onclick=e=>{
   const done=()=>{sp.textContent='복사됨';setTimeout(()=>sp.textContent=t,1400)};
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(sp);getSelection().removeAllRanges();getSelection().addRange(r)});
 };
+
+/* ===== Zoom 진행 도구 ===== */
+function partOf(i){const PARTS=[[0,'도입'],[2,'PART 1 기초 컴퓨터 활용'],[6,'PART 2 설치 프로그램'],[11,'PART 3 생기부와 클로드 스킬'],[31,'PART 4 바이브 코딩'],[35,'PART 5 시트와 Code.gs'],[39,'마무리']];let r='';PARTS.forEach(([s,n])=>{if(i>=s)r=n});return r}
+const $=id=>document.getElementById(id);
+const toastEl=$('toast');let toastT;
+function toast(m){toastEl.textContent=m;toastEl.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>toastEl.hidden=true,1800)}
+function pressed(act,on){document.querySelectorAll(`[data-act="${act}"]`).forEach(b=>b.setAttribute('aria-pressed',on))}
+
+/* 발표 모드 */
+function setPresent(on){document.body.classList.toggle('present',on);$('presentBtn').setAttribute('aria-pressed',on);pressed('present',on);
+  try{localStorage.setItem('wb-present',on?'1':'')}catch(e){}
+  setTimeout(resnap,30);toast(on?'발표 모드: 글씨를 키우고 사이드바를 숨겼습니다':'발표 모드를 껐습니다')}
+$('presentBtn').onclick=()=>setPresent(!document.body.classList.contains('present'));
+try{if(localStorage.getItem('wb-present'))document.body.classList.add('present'),$('presentBtn').setAttribute('aria-pressed','true'),pressed('present',true)}catch(e){}
+
+/* 전체 화면 */
+function toggleFS(){const d=document;if(d.fullscreenElement){d.exitFullscreen().catch(()=>{});return}
+  const el=d.documentElement;(el.requestFullscreen?el.requestFullscreen():Promise.reject()).catch(()=>toast('이 화면에서는 전체 화면을 쓸 수 없습니다. 브라우저의 F11을 눌러 주세요'))}
+
+/* 큰 포인터 */
+function toggleCursor(){const on=document.body.classList.toggle('bigcursor');pressed('cursor',on);toast(on?'큰 포인터를 켰습니다':'큰 포인터를 껐습니다')}
+
+/* 현재 화면 링크 복사 (Zoom 채팅용) */
+const SHARE_BASE='https://claude.ai/artifact/GdfqnK48nkyPwv35Z9XdDZ';
+function currentLink(){
+  const h=location.hash||'#s-intro';
+  const base=(window.top!==window||!/^https?:/.test(location.protocol))?SHARE_BASE:location.origin+location.pathname;
+  let label;const m=h.match(/^#deck-(\d+)$/);
+  if(h==='#deck'||m){const i=m?+m[1]-1:cur;label=`강의안 ${i+1}번 슬라이드: ${SLIDES[i]}`;return {text:`[${label}] ${base}#deck-${i+1}`}}
+  const s=DATA.find(x=>'#s-'+x.id===h)||DATA[0];return {text:`[연수 자료: ${s.title}] ${base}#s-${s.id}`};
+}
+function copyLink(){const {text}=currentLink();
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('복사했습니다. Zoom 채팅에 붙여 넣으세요')).catch(()=>toast(text))}
+
+/* 타이머 */
+let tTotal=300,tLeft=300,tRun=false,tInt=null;
+const fmt=s=>`${pad(Math.floor(s/60))}:${pad(s%60)}`;
+function tPaint(){$('tDisp').textContent=fmt(tLeft);$('tGo').textContent=tRun?'일시정지':(tLeft===0?'다시 시작':'시작');
+  $('timer').classList.toggle('done',tLeft===0);
+  const mini=$('miniT');mini.hidden=!(tRun&&$('timer').hidden);mini.textContent=fmt(tLeft);
+  const pt=$('pauseT');pt.hidden=!(tRun||tLeft===0)||tTotal===0;pt.textContent=tLeft===0?'시간 종료':fmt(tLeft)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(e){}}
+function tTick(){if(tLeft>0)tLeft--;if(tLeft===0){tRun=false;clearInterval(tInt);beep();$('timer').hidden=false;pressed('timer',true);toast('실습 시간이 끝났습니다')}tPaint()}
+function tToggle(){if(tLeft===0)tLeft=tTotal;tRun=!tRun;clearInterval(tInt);if(tRun)tInt=setInterval(tTick,1000);tPaint()}
+function tSet(m){tTotal=tLeft=m*60;tRun=false;clearInterval(tInt);tPaint()}
+function openTimer(force){const t=$('timer');t.hidden=force!==undefined?!force:!t.hidden;pressed('timer',!t.hidden);tPaint()}
+$('timer').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>tSet(+b.dataset.m));
+$('tGo').onclick=tToggle;$('tReset').onclick=()=>tSet(tTotal/60);$('tClose').onclick=()=>openTimer(false);$('miniT').onclick=()=>openTimer(true);
+
+/* 휴식 화면 */
+function togglePause(){const p=$('pause');p.hidden=!p.hidden;tPaint()}
+
+/* 도움말 */
+function toggleHelp(force){const h=$('help');h.hidden=force!==undefined?!force:!h.hidden}
+$('help').addEventListener('click',e=>{if(e.target.id==='help')toggleHelp(false)});
+
+/* 도구 막대 */
+const ACT={present:()=>setPresent(!document.body.classList.contains('present')),deck:()=>{location.hash=location.hash.startsWith('#deck')?'#s-intro':'#deck'},timer:()=>openTimer(),pause:togglePause,cursor:toggleCursor,link:copyLink,help:()=>toggleHelp()};
+$('dock').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act]()});
+
+/* 전역 단축키 */
+let numBuf='',numT;
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const inDeck=location.hash.startsWith('#deck');const k=e.key;
+  if(k==='Escape'){if(!$('pause').hidden)return togglePause();if(!$('help').hidden)return toggleHelp(false);if(!lb.hidden)return closeLb();if(!$('timer').hidden)return openTimer(false);return}
+  if(!$('pause').hidden&&k.toLowerCase()!=='b')return;
+  if(/^[0-9]$/.test(k)){numBuf+=k;clearTimeout(numT);numT=setTimeout(()=>numBuf='',2000);toast(`${inDeck?'슬라이드':'섹션'} ${numBuf}번으로 이동: Enter`);return}
+  if(k==='Enter'&&numBuf){const n=+numBuf;numBuf='';e.preventDefault();
+    if(inDeck){if(n>=1&&n<=SLIDES.length)window.deckGo(n-1)}else if(n>=1&&n<=DATA.length)location.hash='#s-'+DATA[n-1].id;toastEl.hidden=true;return}
+  const next=['ArrowRight','PageDown'].includes(k)||(k===' '&&inDeck&&$('timer').hidden);
+  const prev=['ArrowLeft','PageUp'].includes(k);
+  if(next||prev){
+    if(inDeck&&window.deckGo){e.preventDefault();window.deckGo(cur+(next?1:-1))}
+    else if(!inDeck&&!q.value.trim()&&k.startsWith('Arrow')||k.startsWith('Page')&&!inDeck){e.preventDefault();const id=(location.hash.match(/^#s-(.+)$/)||[,'intro'])[1];const i=DATA.findIndex(s=>s.id===id);const j=Math.max(0,Math.min(DATA.length-1,i+(next?1:-1)));location.hash='#s-'+DATA[j].id}
+    return}
+  if(inDeck&&k==='Home'){e.preventDefault();return window.deckGo(0)}
+  if(inDeck&&k==='End'){e.preventDefault();return window.deckGo(SLIDES.length-1)}
+  if(k===' '&&!$('timer').hidden){e.preventDefault();return tToggle()}
+  const map={p:ACT.present,d:ACT.deck,t:ACT.timer,b:togglePause,c:toggleCursor,l:copyLink,f:toggleFS,'?':()=>toggleHelp(),'/':()=>toggleHelp(),h:()=>document.body.classList.toggle('dock-off')};
+  const fn=map[k.toLowerCase()];if(fn){e.preventDefault();fn()}
+});
+tPaint();
 
 /* 라이트박스 */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
