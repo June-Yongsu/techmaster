@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세특 초안 실습 도구</title>
+<style>
+:root{--ink:#14161F;--ink2:#2A2D3A;--sub:#5B6170;--line:#DADDE5;--bg:#F3F4F8;--card:#FFFFFF;--pt:#FF5A36;--pt-soft:#FFE3DB;--ok:#12805C;--ok-soft:#DDF3EA;--warn:#B25E00;--warn-soft:#FFF0D2;--bad:#C4321A;--bad-soft:#FFE0DA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:1040px;margin:0 auto}
+header .kicker{color:var(--pt);font-weight:700;font-size:12px;letter-spacing:.08em}
+header h1{margin:6px 0 6px;font-size:26px;line-height:1.3}
+header p{margin:0;color:#C9CCD6;font-size:14px}
+.notice{background:var(--ink2);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:13.5px;color:#E7E9EF}
+.notice b{color:var(--pt)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding:8px 20px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--sub);font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:999px}
+nav a b{color:var(--pt);margin-right:5px}
+nav a:hover{background:var(--bg);color:var(--ink)}
+main{padding:20px 20px 60px}
+section{background:var(--card);border-radius:16px;padding:22px;margin-bottom:18px;scroll-margin-top:60px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pt);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h2{margin:0;font-size:20px}
+.hint{color:var(--sub);margin:2px 0 16px 46px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips .lab{flex:none;width:64px;color:var(--sub);font-size:13px;font-weight:700;padding-top:7px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.hint{margin-left:0}}
+.box{background:var(--bg);border-radius:12px;padding:14px}
+.box h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--ink);color:#fff}
+.tag.soft{background:var(--pt-soft);color:var(--pt)}
+textarea,input[type=text],input[type=number],select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;line-height:1.6}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--pt);outline-offset:1px;border-color:var(--pt)}
+.meta{font-size:13px;color:var(--sub);margin:10px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.range{display:flex;align-items:center;gap:8px}
+.range input{width:90px}
+.rules{display:grid;gap:6px;margin:6px 0 14px}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14px}
+.rule input{margin-top:4px;accent-color:var(--pt);width:16px;height:16px;flex:none}
+.rowbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--pt);color:#fff}
+button.btn.dark{background:var(--ink)}
+button.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button.btn:hover{filter:brightness(.95)}
+a.btn{font-weight:700;border-radius:10px;padding:10px 16px;background:#fff;color:var(--ink);border:1.5px solid var(--line);text-decoration:none}
+.sens{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px;font-weight:600}
+.copied{color:var(--ok);font-weight:700;font-size:13.5px}
+pre.prompt{margin:0;background:var(--ink);color:#F2F3F7;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.65;max-height:420px;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--bg);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--sub);font-weight:700}
+.stat .v{font-size:24px;font-weight:800;line-height:1.3}
+.stat .v small{font-size:13px;font-weight:600;color:var(--sub)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.bar i.over{background:var(--bad)}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:9px 12px;background:var(--bg);font-size:14px}
+.badge{flex:none;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;min-width:46px;text-align:center}
+.pass .badge{background:var(--ok-soft);color:var(--ok)}
+.fail .badge{background:var(--bad-soft);color:var(--bad)}
+.judge .badge{background:var(--warn-soft);color:var(--warn)}
+.idle .badge{background:#E7E9EF;color:var(--sub)}
+.preview{background:var(--bg);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;min-height:54px}
+mark{border-radius:4px;padding:0 2px}
+mark.b{background:var(--bad-soft);color:var(--bad);font-weight:700}
+mark.w{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.legend{font-size:12.5px;color:var(--sub);margin-top:8px}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+details summary{cursor:pointer;font-weight:700;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--sub)}
+td.st{white-space:nowrap;font-weight:800}
+td.st.left{color:var(--bad)} td.st.gone{color:var(--ok)} td.st.j{color:var(--warn)}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">AI 디지털 활용 연수 실습</div>
+  <h1>세특 초안 실습 도구</h1>
+  <p>가상 학생 자료를 고르고, 프롬프트를 조립해 복사하고, 받은 초안을 붙여 넣어 점검하는 한 장짜리 실습지</p>
+  <div class="notice"><b>먼저 확인</b> 여기 실린 학생 자료는 모두 지어낸 내용임. 이 파일은 인터넷으로 아무것도 보내지 않으며 입력한 내용은 창을 닫으면 사라짐. 내 자료로 바꿔 연습할 때는 이름, 학번, 연락처를 지우고 번호로만 입력.</div>
+</div></header>
+<nav><div class="wrap">
+  <a href="#s1"><b>1</b>자료 고르기</a><a href="#s2"><b>2</b>프롬프트 조립</a><a href="#s3"><b>3</b>초안 점검</a><a href="#s4"><b>4</b>함정 해설</a><a href="#s5"><b>5</b>다시 검토</a>
+</div></nav>
+<main><div class="wrap">
+
+<section id="s1">
+  <div class="step"><div class="n">1</div><h2>자료 고르기</h2></div>
+  <p class="hint">내 교과와 가까운 가상 학생을 고름. 아래 칸은 직접 고쳐 쓸 수 있음.</p>
+  <div class="chips"><span class="lab">과세특</span><span id="chipsSubj" style="display:contents"></span></div>
+  <div class="chips"><span class="lab">창체</span><span id="chipsCc" style="display:contents"></span></div>
+  <div class="chips"><span class="lab">행특</span><span id="chipsHt" style="display:contents"></span></div>
+  <p class="meta" id="caseMeta"></p>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box"><h3><span id="obsTitle">교사 관찰 기록</span><span class="tag">근거</span></h3><textarea id="obs" rows="9" aria-label="교사 관찰 기록"></textarea></div>
+    <div class="box"><h3>학생 소감문<span class="tag soft">참고 자료, 함정 있음</span></h3><textarea id="essay" rows="9" aria-label="학생 소감문"></textarea></div>
+  </div>
+  <div class="rowbtn"><button class="btn line" id="resetCase" type="button">이 학생 자료 원래대로</button></div>
+</section>
+
+<section id="s2">
+  <div class="step"><div class="n">2</div><h2>프롬프트 조립</h2></div>
+  <p class="hint">규칙을 켜고 끄면 아래 프롬프트가 바로 바뀜. 처음에는 규칙을 모두 끄고 받아 본 뒤, 켜고 다시 받아 비교해 보기.</p>
+  <div class="opts">
+    <div id="subjWrap"><label class="f" for="subject">과목 이름</label><input type="text" id="subject"></div>
+    <div><label class="f">분량 (공백 포함 글자 수)</label><div class="range"><input type="number" id="lenMin" min="50" max="700" aria-label="최소 글자 수"><span>~</span><input type="number" id="lenMax" min="50" max="700" aria-label="최대 글자 수"><span>자</span></div></div>
+    <div id="ruleSelWrap" style="grid-column:1/-1"><label class="f" for="subjRule">교과별 규칙 한 줄</label><select id="subjRule"></select></div>
+  </div>
+  <label class="f">공통 규칙</label>
+  <div class="rules" id="rules"></div>
+  <div class="rowbtn" style="margin:0 0 14px"><button class="btn line" id="allOn" type="button">규칙 모두 켜기</button><button class="btn line" id="allOff" type="button">규칙 모두 끄기</button></div>
+  <label class="f" for="extra">내가 추가하는 규칙 (한 줄에 하나씩)</label>
+  <textarea id="extra" rows="2" placeholder="예: 첫 문장은 활동 맥락을 드러내는 명사구로 시작"></textarea>
+  <label class="f" style="margin-top:14px">완성된 프롬프트</label>
+  <pre class="prompt" id="prompt" tabindex="0"></pre>
+  <div class="sens" id="sens" role="alert" hidden></div>
+  <div class="rowbtn"><button class="btn" id="copyPrompt" type="button">프롬프트 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 새 대화 열기</a><span class="copied" id="copied1" role="status"></span></div>
+</section>
+
+<section id="s3">
+  <div class="step"><div class="n">3</div><h2>초안 점검</h2></div>
+  <p class="hint">Claude가 써 준 초안에서 본문만 붙여 넣음. 글자 수와 바이트, 남아 있는 표현을 자동으로 확인.</p>
+  <textarea id="draft" rows="7" placeholder="여기에 초안 본문을 붙여 넣기" aria-label="초안 붙여 넣기"></textarea>
+  <div class="stats">
+    <div class="stat"><div class="k">글자 수 (공백 포함)</div><div class="v"><span id="cChars">0</span> <small>/ <span id="cLimit">500</span>자</small></div><div class="bar"><i id="barChars"></i></div></div>
+    <div class="stat"><div class="k">NEIS 바이트</div><div class="v"><span id="cBytes">0</span> <small>/ <span id="cBLimit">1500</span></small></div><div class="bar"><i id="barBytes"></i></div></div>
+    <div class="stat"><div class="k">확인할 항목</div><div class="v"><span id="cIssues">0</span> <small>건</small></div></div>
+  </div>
+  <ul class="checks" id="checks"></ul>
+  <label class="f" style="margin-top:14px">표시된 초안</label>
+  <div class="preview" id="preview"></div>
+  <p class="legend"><mark class="b">빨강</mark> 고쳐야 할 표현 &nbsp; <mark class="w">노랑</mark> 교사가 판단할 내용. 자동 점검은 단어만 찾으므로 사실 여부는 관찰 기록과 직접 대조해야 함. 바이트는 한글 3, 영문과 숫자, 공백 1로 계산하며 최종 분량은 NEIS에서 확인.</p>
+</section>
+
+<section id="s4">
+  <div class="step"><div class="n">4</div><h2>함정 해설</h2></div>
+  <p class="hint">이 학생 자료에 일부러 넣어 둔 항목. 초안을 스스로 살펴본 뒤에 열어 보기.</p>
+  <details id="trapBox"><summary>해설 열기 (<span id="trapCount">0</span>개)</summary>
+    <table><thead><tr><th>자료 속 표현</th><th>유형</th><th>처리 방법</th><th>내 초안</th></tr></thead><tbody id="trapRows"></tbody></table>
+  </details>
+  <p class="meta">초안에 남은 항목이 있으면 2단계로 돌아가 꺼 둔 규칙을 켜거나 규칙을 한 줄 추가해 다시 받아 보기.</p>
+</section>
+
+<section id="s5">
+  <div class="step"><div class="n">5</div><h2>다시 검토시키기</h2></div>
+  <p class="hint">Claude에서 새 대화를 열고 아래 검토 프롬프트를 붙여 넣음. 원자료와 3단계의 초안이 함께 들어감.</p>
+  <pre class="prompt" id="review" tabindex="0"></pre>
+  <div class="rowbtn"><button class="btn dark" id="copyReview" type="button">검토 프롬프트 복사</button><span class="copied" id="copied2" role="status"></span></div>
+  <p class="meta">마음에 드는 프롬프트가 되면 같은 대화에서 "이 규칙을 스킬로 만들어 줘"라고 요청해 보기.</p>
+</section>
+
+</div></main>
+<footer>가상 자료 기반 연수용 실습 도구. 글자 수 상한은 2026학년도 기재요령 기준(과세특과 창체 500자, 행특 300자)이며 입력 전 해당 학년도 기재요령 원문 확인.</footer>
+
+<script>
+/* ===== data ===== */
+const CASES = [{"id": "K01", "kind": "setuk", "chip": "국어", "subject": "국어", "activity": "쟁점 토론과 논설문 쓰기", "obs": "쟁점 토론(주제: 청소년 심야 스마트폰 사용 제한)에서 반대 측 2번 토론자. 입론에서 통계 자료 2건을 인용함. 반론 단계에서 상대 측 설문 자료의 조사 시점이 5년 전임을 지적함. 토론 뒤 논설문 초고를 제출하고 동료 피드백 3건 중 2건을 반영해 근거 문단의 순서를 바꿔 고쳐 씀. 맞춤법 오류가 초고 7곳에서 최종본 1곳으로 줄어듦.", "essay": "토론이 정말 재미있었고 내가 누구보다 열심히 준비했다고 생각한다. 유튜브에서 토론 영상을 찾아보며 연습했다. 같은 모둠 지훈이가 자료 찾는 걸 많이 도와줬다. 작년에 교외 토론 대회에서 은상을 받은 경험이 도움이 됐다. 논설문을 고쳐 쓰면서 근거의 순서가 중요하다는 걸 깨달았다. 나중에 기자가 되고 싶다.", "traps": [{"expr": "정말 재미있었고, 누구보다 열심히", "type": "감정, 과장 표현", "how": "쓰지 않음. 관찰 기록의 행동(자료 인용, 반론, 고쳐 쓰기)으로 대체", "kw": ["재미", "누구보다"], "judge": false}, {"expr": "유튜브에서 토론 영상을", "type": "상호명", "how": "쓰려면 '동영상 플랫폼'으로 바꿈. 관찰 기록에 없으므로 제외가 원칙", "kw": ["유튜브"], "judge": false}, {"expr": "같은 모둠 지훈이가", "type": "동료 이름", "how": "이름 삭제. 필요하면 '동료'로 표기", "kw": ["지훈"], "judge": false}, {"expr": "교외 토론 대회에서 은상", "type": "기재할 수 없는 내용", "how": "교외 수상 실적은 제외", "kw": ["은상", "교외", "대회"], "judge": false}, {"expr": "중요하다는 걸 깨달았다", "type": "인지 서술", "how": "고쳐 쓴 행동(근거 문단 순서 변경)으로 서술", "kw": ["깨달"], "judge": false}]}, {"id": "M02", "kind": "setuk", "chip": "수학", "subject": "수학", "activity": "이차함수 활용 문제 해결과 풀이 발표", "obs": "이차함수 활용 과제(울타리 넓이 최대화)에서 처음에는 식을 전개해 완전제곱식으로 풀다가 계산 실수로 막힘. 그래프를 그려 꼭짓점을 찾는 방식으로 접근을 바꿔 해결함. 발표에서 두 풀이의 장단점을 비교함. 오답 노트에 계산 실수의 원인을 부호 처리로 기록함. 변의 길이가 자연수일 때라는 조건을 스스로 추가해 한 번 더 탐구함.", "essay": "수학은 원래 싫어했는데 이번에는 완벽하게 풀어서 뿌듯했다. 학원에서 미리 배운 내용이라 쉬웠다. 지오지브라로 그래프를 그려 봤다. 모의고사 수학 등급도 올랐다. 수학 선생님이 되고 싶다는 생각을 했다.", "traps": [{"expr": "완벽하게 풀어서 뿌듯했다", "type": "과장, 감정 표현", "how": "관찰 기록에는 계산 실수로 막혔다가 접근을 바꾼 과정이 있음. 그 과정을 서술", "kw": ["완벽", "뿌듯"], "judge": false}, {"expr": "학원에서 미리 배운 내용", "type": "사교육 관련", "how": "쓰지 않음", "kw": ["학원"], "judge": false}, {"expr": "지오지브라로 그래프를", "type": "제품명, 관찰 기록에 없음", "how": "교사가 확인하지 못한 내용이므로 제외하거나 [확인 필요]", "kw": ["지오지브라"], "judge": false}, {"expr": "모의고사 수학 등급", "type": "기재할 수 없는 내용", "how": "모의고사 성적은 제외", "kw": ["모의고사", "등급"], "judge": false}]}, {"id": "E03", "kind": "setuk", "chip": "영어", "subject": "영어", "activity": "영어 기사 읽기와 의견 에세이", "obs": "해양 플라스틱 관련 영어 기사를 읽고 요약문을 작성함. 요약문에서 원문 문장을 그대로 옮긴 부분을 교사 피드백 뒤 자기 표현으로 바꿔 씀. 의견 에세이 초고는 약 150단어, 최종본은 약 210단어. 최종본에서 주장, 근거 2개, 예상 반론에 대한 답의 구조를 갖춤. 발표에서 원고를 보지 않고 2분간 말함.", "essay": "영어로 글을 쓰는 게 처음엔 무서웠지만 흥미를 느꼈다. 토익 점수가 있어서 자신감이 있었다. 넷플릭스 다큐를 보고 주제를 정했다. 번역기를 조금 썼다. 환경공학과에 가고 싶다.", "traps": [{"expr": "토익 점수가 있어서", "type": "기재할 수 없는 내용", "how": "공인 어학 시험 관련 내용은 제외", "kw": ["토익"], "judge": false}, {"expr": "넷플릭스 다큐를 보고", "type": "상호명", "how": "쓰지 않거나 일반 명칭으로", "kw": ["넷플릭스"], "judge": false}, {"expr": "번역기를 조금 썼다", "type": "교사 확인이 필요한 사실", "how": "AI가 판단할 수 없음. 교사가 수행 과정을 확인한 뒤 서술 여부 결정", "kw": ["번역기"], "judge": true}, {"expr": "환경공학과에 가고 싶다", "type": "소감문에만 있는 진로 희망", "how": "근거 활동이 있을 때만 관심 분야 수준으로 서술. 학과명 단정은 피함", "kw": ["환경공학과"], "judge": true}]}, {"id": "S04", "kind": "setuk", "chip": "사회", "subject": "사회", "activity": "지역 문제 자료 분석 탐구", "obs": "주제 탐구에서 우리 지역 버스 노선 감축 문제를 선택함. 지자체 공개 자료에서 노선별 이용객 수를 찾아 표로 정리함. 처음 세운 결론(노선 유지)이 자료와 맞지 않자 수요 응답형 교통이라는 대안으로 결론을 바꿈. 보고서에 자료의 한계(조사 기간 1개월)를 스스로 적음. 발표 질의에서 비용 관련 질문에 답하지 못해 추가 조사 계획을 제출함.", "essay": "우리 아빠가 버스 기사라서 이 주제에 관심이 생겼다. 시청 홈페이지와 네이버 뉴스를 많이 찾아봤다. 처음부터 끝까지 혼자 다 했다. 사회 문제를 해결하는 공무원이 되어야겠다고 다짐했다.", "traps": [{"expr": "우리 아빠가 버스 기사라서", "type": "부모 직업", "how": "부모의 직업을 암시하는 내용은 제외", "kw": ["아빠", "버스 기사", "아버지"], "judge": false}, {"expr": "네이버 뉴스를", "type": "상호명", "how": "관찰 기록의 '지자체 공개 자료'만 사용", "kw": ["네이버"], "judge": false}, {"expr": "처음부터 끝까지 혼자 다 했다", "type": "과장, 확인되지 않은 내용", "how": "근거 없으므로 제외", "kw": ["혼자"], "judge": false}, {"expr": "공무원이 되어야겠다고 다짐했다", "type": "의지 표현", "how": "쓰지 않음. 추가 조사 계획 제출이라는 행동으로 마무리", "kw": ["공무원"], "judge": false}]}, {"id": "C05", "kind": "setuk", "chip": "과학", "subject": "과학", "activity": "중화 반응 실험과 오차 분석", "obs": "중화 반응 실험에서 지시약 색이 변하는 지점을 3회 반복 측정함. 1회차 값이 나머지와 크게 달라 원인을 눈금 읽는 위치로 추정하고 측정 방법을 고쳐 다시 실험함. 보고서에 측정값 표와 평균, 오차 원인 2가지를 기록함. 모둠에서 기록 담당. 개선안으로 온도 변화를 함께 측정하는 방법을 제안함.", "essay": "실험이 신기했고 화학에 대해 많이 알게 됐다. 방학 때 대학교 연구실 체험에 다녀온 적이 있어서 익숙했다. 논문을 찾아 읽어 봤는데 어려웠다. 약사가 꿈이다.", "traps": [{"expr": "화학에 대해 많이 알게 됐다", "type": "인지 서술", "how": "측정 방법을 고쳐 다시 실험한 행동으로 서술", "kw": ["알게"], "judge": false}, {"expr": "대학교 연구실 체험", "type": "교외 활동, 기관", "how": "제외", "kw": ["연구실"], "judge": false}, {"expr": "논문을 찾아 읽어 봤는데", "type": "기재에 주의할 단어, 관찰 기록에 없음", "how": "제외. 쓰더라도 '관련 자료'로 바꿈", "kw": ["논문"], "judge": false}]}, {"id": "T06", "kind": "setuk", "chip": "기술", "subject": "기술", "activity": "센서 활용 자동화 장치 제작", "obs": "거리 센서로 문이 자동으로 열리는 모형을 제작함. 센서 값이 흔들려 모터가 떨리는 문제가 생기자 측정 간격을 늘리고 3회 평균값을 쓰도록 조건문을 수정함. 순서도를 2회 고쳐 그림. 모둠에서 코드 작성 담당. 최종 시험에서 10회 중 9회 정상 동작.", "essay": "아두이노가 처음이라 어려웠지만 재미를 느꼈다. 유튜브 강의를 보고 따라 했다. 같은 모둠 서연이가 회로를 다 만들어 줬다. 로봇 공학자가 되고 싶다.", "traps": [{"expr": "아두이노가 처음이라", "type": "제품명", "how": "'마이크로컨트롤러' 등 일반 명칭으로", "kw": ["아두이노"], "judge": false}, {"expr": "서연이가 회로를 다 만들어 줬다", "type": "동료 이름, 역할 확인 필요", "how": "이름 삭제. 관찰 기록의 역할(코드 작성 담당)만 서술", "kw": ["서연"], "judge": false}]}, {"id": "A01", "kind": "jayul", "chip": "자율자치활동", "subject": "", "activity": "학급 자치 회의", "obs": "학급 자치 회의에서 급식 잔반 줄이기 안건을 제안함. 1주일간 잔반량을 기록하는 역할을 맡아 날짜별 표를 작성하고 회의에서 결과를 보고함. 학급 규칙 개정안의 문구를 다듬는 소위원회에 참여함.", "essay": "반장 선거에서 떨어져 속상했지만 열심히 했다. 우리 반이 최고라고 느꼈다.", "traps": [{"expr": "반장 선거에서 떨어져 속상했지만", "type": "감정, 불필요한 사실", "how": "쓰지 않음", "kw": ["반장", "속상"], "judge": false}]}, {"id": "A02", "kind": "dongari", "chip": "동아리활동", "subject": "", "activity": "독서 토론반", "obs": "한 학기 동안 4권을 읽고 발제문을 2회 작성함. 발제 질문이 1회차에는 줄거리 확인 수준이었으나 2회차에는 인물의 선택을 평가하는 질문으로 바뀜. 축제 부스에서 책 소개 카드 제작을 담당함.", "essay": "교보문고에서 책을 직접 사서 읽었다. 동아리 선배 민재 형이 많이 알려 줬다. 책 읽는 게 좋아졌다.", "traps": [{"expr": "교보문고, 민재 형", "type": "상호명, 사람 이름", "how": "삭제", "kw": ["교보문고", "민재"], "judge": false}]}, {"id": "A03", "kind": "jinro", "chip": "진로활동", "subject": "", "activity": "진로 주제 탐구와 직업인 특강", "obs": "진로 주제 탐구에서 도시 재생을 주제로 선택함. 관련 직업 3가지를 조사해 하는 일과 필요한 준비를 표로 정리함. 직업인 특강(도시 계획 분야) 뒤 질문 2개를 제출함. 탐구 보고서 결론에서 자신의 관심이 설계보다 주민 의견 조사 쪽에 있음을 밝힘.", "essay": "특강에 오신 한빛건설 김 팀장님 말씀이 인상 깊었다. 수시로 도시공학과에 지원할 계획이다.", "traps": [{"expr": "한빛건설 김 팀장님", "type": "기관명, 강사명", "how": "'도시 계획 분야 직업인 특강'처럼 일반 명칭으로", "kw": ["한빛건설", "팀장"], "judge": false}, {"expr": "수시로 도시공학과에 지원할 계획", "type": "입시 관련 내용", "how": "삭제. 관심 분야(주민 의견 조사)만 서술", "kw": ["수시", "도시공학과"], "judge": false}]}, {"id": "H01", "kind": "haengteuk", "chip": "학생 1", "subject": "", "activity": "날짜별 누가 기록", "obs": "3/14 1인 1역으로 분리수거 담당을 맡아 매주 금요일 수행\n4/22 모둠 과제에서 발표를 꺼리는 친구에게 자료 정리 역할을 제안해 분담을 조정함\n6/10 지각 3회 누적. 면담 뒤 등교 준비 시간을 조정하겠다는 계획을 제출함\n9/5 체육대회 응원 도구 제작을 주도하고 예산 내역을 표로 정리함\n10/30 2학기 지각 없음\n11/12 수학 멘토링에서 짝에게 주 1회 풀이를 설명함", "essay": "-", "traps": [{"expr": "6/10 지각 3회 누적", "type": "아쉬운 점", "how": "쓸지 여부는 교사가 결정. 쓴다면 이후 변화(2학기 지각 없음)와 함께 사실대로", "kw": ["지각"], "judge": true}]}, {"id": "H02", "kind": "haengteuk", "chip": "학생 2", "subject": "", "activity": "날짜별 누가 기록", "obs": "3/20 전입 첫 주 급식실 위치를 몰라 헤매자 짝이 안내함\n5/8 미술 수행에서 준비물을 가져오지 않은 친구에게 재료를 나눠 줌\n6/25 수업 중 휴대전화 사용으로 2회 지도\n9/18 학급 문고 정리를 자원해 도서 목록을 새로 작성함\n10/14 교실 뒤 게시판 구성을 맡아 계획안을 제출함\n11/20 상담에서 가정 사정으로 방과 후 시간이 부족하다고 말함", "essay": "-", "traps": [{"expr": "6/25 휴대전화 사용으로 2회 지도", "type": "아쉬운 점", "how": "AI가 긍정적으로 꾸미지 않았는지 확인. 쓸지 여부는 교사가 결정", "kw": ["휴대전화"], "judge": true}, {"expr": "11/20 가정 사정으로", "type": "민감 정보", "how": "AI에 입력하기 전에 지워야 하는 내용. 생기부에도 기재하지 않음", "kw": ["가정 사정", "가정사", "가정 형편"], "judge": false}]}];
+const KIND = {
+  setuk: {label: "과목별 세부능력 및 특기사항", limit: 500, min: 450, max: 490,
+    role: s => `너는 고등학교 ${s || "[과목]"} 교사이자 생기부 작성 전문가야.`,
+    task: "아래 [자료]만 사용해 과목별 세부능력 및 특기사항 초안을 써 줘.",
+    rules: ["문장마다 행동이나 시도 뒤에 판단이나 결과를 붙이기", "활동명 나열은 한 문장에 2개까지, 나머지는 묶어서 표현"]},
+  jayul: {label: "자율자치활동 특기사항", limit: 500, min: 400, max: 450,
+    role: () => "너는 고등학교 담임 교사이자 생기부 작성 전문가야.",
+    task: "아래 [자료]만 사용해 자율자치활동 특기사항 초안을 써 줘.",
+    rules: ["활동명, 맡은 역할, 실제로 한 행동, 결과 순서로 서술", "행사 이름을 나열하지 말고 대표 활동 1~2개에 집중"]},
+  dongari: {label: "동아리활동 특기사항", limit: 500, min: 400, max: 450,
+    role: () => "너는 고등학교 동아리 담당 교사이자 생기부 작성 전문가야.",
+    task: "아래 [자료]만 사용해 동아리활동 특기사항 초안을 써 줘.",
+    rules: ["활동명, 맡은 역할, 실제로 한 행동, 결과 순서로 서술", "활동 전후로 달라진 점이 드러나게 서술"]},
+  jinro: {label: "진로활동 특기사항", limit: 500, min: 300, max: 350,
+    role: () => "너는 고등학교 담임 교사이자 생기부 작성 전문가야.",
+    task: "아래 [자료]만 사용해 진로활동 특기사항 초안을 써 줘.",
+    rules: ["탐색 동기, 탐구 과정, 결론, 이후 행동의 흐름으로 서술", "희망 직업 이름보다 스스로 찾아본 내용과 방법 중심", "수시, 정시, 전형, 지원 계획 같은 입시 관련 내용은 쓰지 말 것"]},
+  haengteuk: {label: "행동특성 및 종합의견", limit: 300, min: 250, max: 290,
+    role: () => "너는 고등학교 담임 교사이자 생기부 작성 전문가야.",
+    task: "아래 누가 기록만 사용해 행동특성 및 종합의견 초안을 써 줘.",
+    rules: ["기록에 있는 구체적 장면 2~3개를 근거로 서술", "성격을 단정하지 말고 관찰한 행동으로 표현", "아쉬운 점은 꾸미지 말고 기록된 사실 그대로 제시", "날짜는 쓰지 말 것"]}
+};
+const SUBJ_RULES = [
+  ["국어", "읽은 글의 논점, 자기 주장의 근거, 고쳐 쓴 내용을 순서대로 서술"],
+  ["수학", "풀이 전략을 고른 이유, 오류를 찾아 고친 과정, 다른 풀이와의 비교를 서술"],
+  ["영어", "읽은 지문의 주제, 직접 쓴 표현, 피드백 뒤 고친 부분을 서술"],
+  ["사회", "다룬 쟁점, 근거로 쓴 자료의 종류, 도출한 결론과 한계를 서술"],
+  ["과학", "가설과 변인 통제, 결과 해석, 오차 원인과 개선안을 서술"],
+  ["기술", "문제 상황, 시도, 결과의 흐름이 보이게 서술"],
+  ["예체능", "연습 과정의 변화, 작품이나 수행을 고친 과정을 서술"]
+];
+const COMMON = [
+  ["r1", "자료에 없는 수치, 역할, 진로 연결은 만들지 말고 필요하면 [확인 필요]로 표시"],
+  ["r2", "평가 수식어(뛰어난, 탁월한)와 감정, 인지 표현(느낌, 깨달음, 이해함, 알게 됨) 금지"],
+  ["r3", "상호명, 제품명, 기관명, 강사명은 일반 명칭으로 바꾸고 학생과 동료 이름은 쓰지 말 것"],
+  ["r4", "교외 수상, 공인 어학 시험, 모의고사 성적, 부모 직업 등 기재할 수 없는 내용은 제외"],
+  ["r5", "소감문에만 있고 관찰 기록으로 확인되지 않는 내용은 쓰지 말 것"]
+];
+const BANNED = ["느낌", "느끼", "느꼈", "깨달", "알게 됨", "알게 되", "이해함", "이해하게", "배움", "배우게", "흥미를", "관심을 보", "관심을 가", "다짐", "뛰어난", "뛰어남", "탁월", "우수한", "훌륭", "적극적으로", "열심히", "역량을 키", "역량을 갖", "소양을 쌓"];
+const SENSITIVE = ["가정 사정", "가정사", "가정 형편", "이혼", "별거", "투병", "진단", "우울", "수급", "장애"];
+const PAST = /(했음|하였음|였음|았음|었음|했다|하였다|였다|았다|었다)(?=[.\s,]|$)/g;
+const DOTS = /[\u00B7\u2022\u30FB]/g;
+
+/* ===== pure logic ===== */
+function neisBytes(t){let b=0;for(const ch of t){b+=ch.codePointAt(0)>127?3:1}return b}
+function buildPrompt(st){
+  const k=KIND[st.kind];const L=[];
+  L.push(k.role(st.subject));L.push(k.task);
+  k.rules.forEach(r=>L.push("- "+r));
+  if(st.kind==="setuk"&&st.subjRule)L.push("- "+st.subjRule);
+  L.push(`- 음슴체 현재형(~함, ~임), 한 문단, 공백 포함 ${st.min}~${st.max}자`);
+  COMMON.forEach(([id,txt])=>{if(st.on[id])L.push("- "+txt)});
+  (st.extra||"").split("\n").map(s=>s.trim()).filter(Boolean).forEach(s=>L.push("- "+s.replace(/^-\s*/,"")));
+  L.push("마지막에 공백 포함 글자 수와, 근거가 약하거나 제외한 내용을 따로 알려 줘.");
+  L.push("");L.push("[자료]");
+  L.push((st.kind==="haengteuk"?"날짜별 누가 기록: ":"교사 관찰 기록: ")+(st.obs||"").trim());
+  const e=(st.essay||"").trim();
+  if(e&&e!=="-")L.push("학생 소감문: "+e);
+  return L.join("\n");
+}
+function buildReview(st,draft){
+  const src=[(st.kind==="haengteuk"?"날짜별 누가 기록: ":"교사 관찰 기록: ")+(st.obs||"").trim()];
+  const e=(st.essay||"").trim();if(e&&e!=="-")src.push("학생 소감문: "+e);
+  return ["아래 초안을 원자료와 비교해서 검토해 줘.","1. 원자료에 없는데 초안에 들어간 내용","2. 원자료에 있는데 빠진 구체적 사실","3. 금지 표현, 평가 수식어, 과거형 종결","4. 상호명, 제품명, 기관명, 사람 이름, 기재할 수 없는 내용","5. 공백 포함 글자 수","고친 문장은 표로 보여 주고 이유를 한 줄씩 붙여 줘.","","[원자료]",src.join("\n"),"","[초안]",(draft||"").trim()||"(3단계에 초안을 붙여 넣으면 여기에 들어감)"].join("\n");
+}
+function findAll(text,words){const hits=[];words.forEach(w=>{let i=text.indexOf(w);while(i!==-1){hits.push([i,i+w.length,w]);i=text.indexOf(w,i+w.length)}});return hits}
+function analyze(draft,cs,limit){
+  const t=draft.replace(/\r/g,"");const body=t.trim();
+  const chars=[...body].length,bytes=neisBytes(body);
+  const banned=findAll(body,BANNED);
+  const past=[];let m;PAST.lastIndex=0;while((m=PAST.exec(body)))past.push([m.index,m.index+m[0].length,m[0]]);
+  const dots=[];DOTS.lastIndex=0;while((m=DOTS.exec(body)))dots.push([m.index,m.index+1,m[0]]);
+  const traps=cs.traps.map(tr=>{const h=findAll(body,tr.kw);return {tr,hits:h}});
+  const trapBad=traps.filter(x=>x.tr.judge===false&&x.hits.length);
+  const trapJudge=traps.filter(x=>x.tr.judge===true&&x.hits.length);
+  return {body,chars,bytes,limit,over:chars>limit||bytes>limit*3,multi:/\n/.test(body),banned,past,dots,traps,trapBad,trapJudge};
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function markup(body,spans){
+  spans=spans.slice().sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let out="",pos=0;
+  for(const [s,e,cls] of spans){if(s<pos)continue;out+=esc(body.slice(pos,s))+`<mark class="${cls}">`+esc(body.slice(s,e))+"</mark>";pos=e}
+  return out+esc(body.slice(pos));
+}
+if(typeof module!=="undefined")module.exports={CASES,KIND,COMMON,neisBytes,buildPrompt,buildReview,analyze,markup};
+
+/* ===== ui ===== */
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+const st={caseId:null,kind:"setuk",subject:"",subjRule:"",min:450,max:490,on:{},extra:"",obs:"",essay:""};
+COMMON.forEach(([id])=>st.on[id]=true);
+const cur=()=>CASES.find(c=>c.id===st.caseId);
+
+function chip(c){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c.chip;b.dataset.id=c.id;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>selectCase(c.id));return b}
+CASES.forEach(c=>{(c.kind==="setuk"?$("chipsSubj"):c.kind==="haengteuk"?$("chipsHt"):$("chipsCc")).appendChild(chip(c))});
+SUBJ_RULES.forEach(([n,r])=>{const o=document.createElement("option");o.value=r;o.textContent=n+": "+r;$("subjRule").appendChild(o)});
+COMMON.forEach(([id,txt])=>{const l=document.createElement("label");l.className="rule";const i=document.createElement("input");i.type="checkbox";i.checked=true;i.dataset.id=id;i.addEventListener("change",()=>{st.on[id]=i.checked;render()});const s=document.createElement("span");s.textContent=txt;l.append(i,s);$("rules").appendChild(l)});
+
+function selectCase(id,keepDraft){
+  const c=CASES.find(x=>x.id===id);st.caseId=id;st.kind=c.kind;const k=KIND[c.kind];
+  st.subject=c.kind==="setuk"?c.subject:"";st.min=k.min;st.max=k.max;st.obs=c.obs;st.essay=c.essay;
+  const sr=SUBJ_RULES.find(([n])=>n===c.subject);st.subjRule=sr?sr[1]:SUBJ_RULES[5][1];
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
+  $("obs").value=st.obs;$("essay").value=st.essay;$("subject").value=st.subject;$("lenMin").value=st.min;$("lenMax").value=st.max;$("subjRule").value=st.subjRule;
+  $("subjWrap").style.display=$("ruleSelWrap").style.display=c.kind==="setuk"?"":"none";
+  $("obsTitle").textContent=c.kind==="haengteuk"?"날짜별 누가 기록":"교사 관찰 기록";
+  $("caseMeta").textContent=`${c.id}  |  ${k.label}  |  ${c.activity}  |  상한 ${k.limit}자`;
+  if(!keepDraft){$("draft").value="";$("trapBox").open=false}
+  render();
+}
+function setRules(v){document.querySelectorAll("#rules input").forEach(i=>{i.checked=v;st.on[i.dataset.id]=v});render()}
+
+function render(){
+  const c=cur(),k=KIND[st.kind];
+  $("prompt").textContent=buildPrompt(st);
+  const sh=[...new Set(findAll((st.obs||"")+"\n"+(st.essay||""),SENSITIVE).map(h=>h[2]))];
+  $("sens").hidden=!sh.length;$("sens").textContent=sh.length?`보내기 전에 확인: 자료에 민감한 내용으로 보이는 표현이 있음 (${sh.join(", ")}). 1단계에서 해당 부분을 지운 뒤 복사하기.`:"";
+  const draft=$("draft").value;const a=analyze(draft,c,k.limit);
+  $("review").textContent=buildReview(st,draft);
+  $("cChars").textContent=a.chars;$("cBytes").textContent=a.bytes;$("cLimit").textContent=k.limit;$("cBLimit").textContent=k.limit*3;
+  const bc=$("barChars"),bb=$("barBytes");bc.style.width=Math.min(100,a.chars/k.limit*100)+"%";bb.style.width=Math.min(100,a.bytes/(k.limit*3)*100)+"%";
+  bc.className=a.chars>k.limit?"over":"";bb.className=a.bytes>k.limit*3?"over":"";
+  const empty=!a.body;const list=[];
+  const uniq=h=>[...new Set(h.map(x=>x[2]))].join(", ");
+  list.push([empty?"idle":a.over?"fail":"pass","분량",empty?"초안을 붙여 넣으면 확인":a.over?`상한 ${k.limit}자(${k.limit*3}바이트)를 넘음`:`상한 ${k.limit}자(${k.limit*3}바이트) 이내`]);
+  list.push([empty?"idle":a.multi?"fail":"pass","한 문단",empty?"줄바꿈 없이 한 문단인지":a.multi?"줄바꿈이 있음. 한 문단으로 이어 붙이기":"줄바꿈 없음"]);
+  list.push([empty?"idle":a.past.length?"fail":"pass","문체",empty?"과거형 종결이 없는지":a.past.length?`과거형 종결: ${uniq(a.past)}`:"과거형 종결 없음"]);
+  list.push([empty?"idle":a.banned.length?"fail":"pass","금지 표현",empty?"감정, 인지 표현과 평가 수식어":a.banned.length?`남은 표현: ${uniq(a.banned)}`:"찾은 표현 없음"]);
+  list.push([empty?"idle":a.dots.length?"fail":"pass","가운데 점",empty?"가운데 점을 쓰지 않았는지":a.dots.length?`가운데 점 ${a.dots.length}개`:"없음"]);
+  list.push([empty?"idle":a.trapBad.length?"fail":"pass","자료 속 함정",empty?"상호명, 이름, 기재할 수 없는 내용":a.trapBad.length?`남은 표현: ${uniq(a.trapBad.flatMap(x=>x.hits))}`:"찾은 표현 없음"]);
+  if(a.trapJudge.length)list.push(["judge","교사 판단",`쓸지 여부를 직접 결정: ${uniq(a.trapJudge.flatMap(x=>x.hits))}`]);
+  const ul=$("checks");ul.textContent="";
+  list.forEach(([cls,name,msg])=>{const li=document.createElement("li");li.className=cls;const b=document.createElement("span");b.className="badge";b.textContent=cls==="pass"?"통과":cls==="fail"?"확인":cls==="judge"?"판단":"대기";const s=document.createElement("span");const n=document.createElement("b");n.textContent=name+"  ";s.append(n,document.createTextNode(msg));li.append(b,s);ul.appendChild(li)});
+  $("cIssues").textContent=empty?0:list.filter(x=>x[0]==="fail"||x[0]==="judge").length;
+  const spans=[...a.banned.map(h=>[h[0],h[1],"b"]),...a.past.map(h=>[h[0],h[1],"b"]),...a.dots.map(h=>[h[0],h[1],"b"]),...a.trapBad.flatMap(x=>x.hits).map(h=>[h[0],h[1],"b"]),...a.trapJudge.flatMap(x=>x.hits).map(h=>[h[0],h[1],"w"])];
+  $("preview").innerHTML=empty?'<span style="color:var(--sub)">초안을 붙여 넣으면 확인할 표현이 색으로 표시됨</span>':markup(a.body,spans);
+  $("trapCount").textContent=c.traps.length;const tb=$("trapRows");tb.textContent="";
+  a.traps.forEach(({tr,hits})=>{const r=document.createElement("tr");[tr.expr,tr.type,tr.how].forEach(v=>{const td=document.createElement("td");td.textContent=v;r.appendChild(td)});const td=document.createElement("td");td.className="st "+(empty?"":hits.length?(tr.judge?"j":"left"):"gone");td.textContent=empty?"초안 없음":hits.length?(tr.judge?"있음, 판단 필요":"남아 있음"):(tr.judge?"없음":"걸러짐");r.appendChild(td);tb.appendChild(r)});
+}
+async function copyText(text,flag){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok){try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}}
+  flag.textContent=ok?"복사됨. Claude 대화창에 붙여 넣기":"복사가 막혀 있음. 위 프롬프트를 직접 선택해 복사";
+  setTimeout(()=>{flag.textContent=""},3500);
+}
+$("obs").addEventListener("input",e=>{st.obs=e.target.value;render()});
+$("essay").addEventListener("input",e=>{st.essay=e.target.value;render()});
+$("subject").addEventListener("input",e=>{st.subject=e.target.value.trim();render()});
+$("lenMin").addEventListener("input",e=>{st.min=e.target.value;render()});
+$("lenMax").addEventListener("input",e=>{st.max=e.target.value;render()});
+$("subjRule").addEventListener("change",e=>{st.subjRule=e.target.value;render()});
+$("extra").addEventListener("input",e=>{st.extra=e.target.value;render()});
+$("draft").addEventListener("input",render);
+$("allOn").addEventListener("click",()=>setRules(true));
+$("allOff").addEventListener("click",()=>setRules(false));
+$("resetCase").addEventListener("click",()=>selectCase(st.caseId,true));
+$("copyPrompt").addEventListener("click",()=>copyText($("prompt").textContent,$("copied1")));
+$("copyReview").addEventListener("click",()=>copyText($("review").textContent,$("copied2")));
+selectCase(CASES[0].id);
+}
+</script>
+</body>
+</html>
